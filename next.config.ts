@@ -7,14 +7,6 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
   // Permanent redirects for common alternative paths, so links and guesses land on the canonical page
   async redirects() {
     const map: [string, string][] = [
