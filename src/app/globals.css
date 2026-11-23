@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
+/* Design tokens, ported 1:1 from the original Hegtavic site */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+
+  --color-brand-green: #6cbd4d;
+  --color-graphite: #16181a;
+  --color-green-ink: #3f7529;
+  --color-green-bright: #7fd15e;
+  --color-surface: #fff;
+  --color-surface-sunken: #f4f6f5;
+  --color-surface-raised: #fff;
+  --color-ink: #14181a;
+  --color-ink-muted: #5a6469;
+  --color-ink-faint: #646a6e;
+  --color-line: #e2e7e5;
+  --color-line-strong: #cbd3d0;
+  --color-graphite-raised: #1e2225;
+  --color-graphite-sunken: #101214;
+  --color-ink-inverse: #f7f9f8;
+  --color-ink-inverse-muted: #a8b2b5;
+  --color-ink-inverse-faint: #7f8a8f;
+  --color-line-inverse: #2c3134;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --text-display-xl: clamp(3rem, 7.5vw, 5.75rem);
+  --text-display-xl--line-height: 0.96;
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display-xl--font-weight: 600;
+  --text-display: clamp(2.25rem, 4.5vw, 3.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+  --text-heading: clamp(1.625rem, 2.6vw, 2.25rem);
+  --text-heading--line-height: 1.14;
+  --text-heading--letter-spacing: -0.022em;
+  --text-heading--font-weight: 600;
+  --text-subheading: 1.25rem;
+  --text-subheading--line-height: 1.35;
+  --text-subheading--letter-spacing: -0.012em;
+  --text-subheading--font-weight: 500;
+  --text-lede: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  --text-lede--line-height: 1.55;
+  --text-lede--letter-spacing: -0.008em;
+  --text-body: 1.0625rem;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow--font-weight: 500;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --spacing-section: clamp(5rem, 10vw, 10rem);
+  --spacing-section-tight: clamp(3.5rem, 6vw, 6rem);
+  --duration-fast: 0.14s;
+  --duration-base: 0.22s;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Grounds: every section declares light, sunken or dark and its children inherit the palette */
+:root,
+[data-ground="light"] {
+  --ground: var(--color-surface);
+  --ground-sunken: var(--color-surface-sunken);
+  --ground-raised: var(--color-surface-raised);
+  --ground-ink: var(--color-ink);
+  --ground-ink-muted: var(--color-ink-muted);
+  --ground-ink-faint: var(--color-ink-faint);
+  --ground-line: var(--color-line);
+  --ground-line-strong: var(--color-line-strong);
+  --ground-accent-ink: var(--color-green-ink);
+}
+[data-ground="sunken"] {
+  --ground: var(--color-surface-sunken);
+  --ground-sunken: #eceeed;
+  --ground-raised: var(--color-surface);
+  --ground-ink: var(--color-ink);
+  --ground-ink-muted: var(--color-ink-muted);
+  --ground-ink-faint: var(--color-ink-faint);
+  --ground-line: var(--color-line);
+  --ground-line-strong: var(--color-line-strong);
+  --ground-accent-ink: var(--color-green-ink);
+}
+[data-ground="dark"] {
+  --ground: var(--color-graphite);
+  --ground-sunken: var(--color-graphite-sunken);
+  --ground-raised: var(--color-graphite-raised);
+  --ground-ink: var(--color-ink-inverse);
+  --ground-ink-muted: var(--color-ink-inverse-muted);
+  --ground-ink-faint: var(--color-ink-inverse-faint);
+  --ground-line: var(--color-line-inverse);
+  --ground-line-strong: #3a4043;
+  --ground-accent-ink: var(--color-brand-green);
+}
+[data-ground] {
+  background-color: var(--ground);
+  color: var(--ground-ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizelegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    font-weight: 600;
+  }
+  ::selection {
+    background-color: var(--color-brand-green);
+    color: var(--color-graphite);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ground-accent-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    font-weight: var(--text-eyebrow--font-weight);
+    text-transform: uppercase;
+  }
+  .measure { max-width: 68ch; }
+  .measure-tight { max-width: 54ch; }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--ground-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ground-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
 }
