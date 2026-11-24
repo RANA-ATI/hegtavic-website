@@ -25,7 +25,6 @@ export const engagement = [
   { title: "Small, senior teams", text: "We staff squads of two to four experienced engineers rather than large blended teams. Being explicitly small and senior sets the right expectation from the first conversation." },
   { title: "Continuity by design", text: "Rotation is what destroys the value of a long engagement. Handovers are planned with overlap, and an unplanned rotation is treated as our failure, not yours." },
   { title: "Overlapping working hours", text: "For North American engagements our engineers work afternoons and evenings Pakistan time — morning on the US East Coast. One named engineer is reachable in your working hours." },
-  { title: "A named engineering partner", text: "Engineering delivery is carried out with JezeroX, our AI and software engineering partner. You know who builds your system before you commission it, not after.", link: { href: "https://jezerox.com", label: "jezerox.com" } },
   { title: "You own what we build", text: "Code in your repository, infrastructure on your accounts, documentation written to be handed over. Every engagement is designed to be able to end." },
 ] as const;
 

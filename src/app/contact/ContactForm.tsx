@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { submitContact, type ContactState } from "./actions";
 import { coreExpertise } from "@/lib/expertise";
+import { btnBase, btnVariant } from "@/components/ui";
 
 const initial: ContactState = { status: "idle" };
 const input =
-  "mt-2 h-11 w-full rounded-md border border-[var(--ground-line-strong)] bg-[var(--ground-raised)] px-3 text-[0.9375rem] text-[var(--ground-ink)] aria-[invalid=true]:border-red-600";
+  "mt-2 h-12 w-full rounded-xl border border-[var(--ground-line)] bg-[var(--ground-raised)] px-4 text-[0.9375rem] text-[var(--ground-ink)] transition-colors placeholder:text-[var(--ground-ink-faint)] hover:border-[var(--ground-line-strong)] focus:border-teal-400/60 focus:outline-none focus:ring-2 focus:ring-teal-400/25 aria-[invalid=true]:border-red-500";
 const label = "text-[0.9375rem] text-[var(--ground-ink)]";
-const errCls = "mt-1.5 block text-[0.8125rem] text-red-700";
+const errCls = "mt-1.5 block text-[0.8125rem] text-red-400";
 
 function Req() {
   return (
@@ -24,8 +25,8 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="rounded-lg border border-[var(--ground-line)] bg-[var(--ground-sunken)] p-8">
-        <p className="eyebrow text-[var(--ground-accent-ink)]">Received</p>
+      <div role="status" className="card p-8 shadow-[0_30px_80px_-30px_rgba(108,189,77,.35)]">
+        <p className="eyebrow eyebrow-pill">Received</p>
         <h2 className="mt-4 text-heading text-[var(--ground-ink)]">Thank you — we have your message.</h2>
         <p className="measure mt-4 leading-relaxed text-[var(--ground-ink-muted)]">
           We read every enquiry properly and reply within two working days, usually to suggest a 30-minute call.
@@ -91,7 +92,7 @@ export function ContactForm() {
           name="message"
           rows={6}
           defaultValue={v.message}
-          className="mt-2 w-full rounded-md border border-[var(--ground-line-strong)] bg-[var(--ground-raised)] px-3 py-2.5 text-[0.9375rem] leading-relaxed text-[var(--ground-ink)] aria-[invalid=true]:border-red-600"
+          className="mt-2 w-full rounded-xl border border-[var(--ground-line)] bg-[var(--ground-raised)] px-4 py-3 text-[0.9375rem] leading-relaxed text-[var(--ground-ink)] transition-colors hover:border-[var(--ground-line-strong)] focus:border-teal-400/60 focus:outline-none focus:ring-2 focus:ring-teal-400/25 aria-[invalid=true]:border-red-500"
           aria-invalid={!!e.message}
           aria-describedby={e.message ? "f-message-err" : undefined}
         />
@@ -110,7 +111,7 @@ export function ContactForm() {
             name="consent"
             required
             defaultChecked={v.consent === "on"}
-            className="mt-1 h-4 w-4 shrink-0 accent-[var(--ground-accent-ink)]"
+            className="mt-1 h-4 w-4 shrink-0 accent-teal-400"
             aria-invalid={!!e.consent}
             aria-describedby={e.consent ? "f-consent-err" : undefined}
           />
@@ -128,12 +129,12 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-13 items-center justify-center rounded-md bg-brand-green px-7 font-medium text-graphite transition-opacity disabled:cursor-progress disabled:opacity-60"
+          className={`${btnBase} ${btnVariant.primary} h-13 px-8 text-[0.9375rem] disabled:cursor-progress`}
         >
           {pending ? "SENDING…" : "LET'S TALK"}
         </button>
         {state.status === "error" && (
-          <p role="alert" className="mt-4 text-[0.9375rem] text-red-700">
+          <p role="alert" className="mt-4 text-[0.9375rem] text-red-400">
             {state.message ?? "Please check the highlighted fields."}
           </p>
         )}

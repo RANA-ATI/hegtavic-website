@@ -88,7 +88,7 @@ export default function CareersPage() {
             datePosted: r.datePosted,
             validThrough: r.validThrough,
             employmentType: r.employmentType,
-            hiringOrganization: { "@type": "Organization", "@id": orgId, name: site.name, sameAs: site.url, logo: absoluteUrl("/icon.png") },
+            hiringOrganization: { "@type": "Organization", "@id": orgId, name: site.name, sameAs: site.url, logo: absoluteUrl("/logo-512.png") },
             jobLocation: {
               "@type": "Place",
               address: { "@type": "PostalAddress", addressLocality: "Lahore", addressRegion: "Punjab", addressCountry: "PK" },
@@ -125,7 +125,7 @@ export default function CareersPage() {
               <div className="mt-10 grid gap-10 lg:grid-cols-2">
                 {r.groups.map((g) => (
                   <div key={g.title}>
-                    <h4 className="eyebrow text-[var(--ground-ink-faint)]">{g.title}</h4>
+                    <h4 className="eyebrow eyebrow-pill">{g.title}</h4>
                     <BulletList items={g.items} />
                   </div>
                 ))}
@@ -149,7 +149,7 @@ export default function CareersPage() {
       </Section>
 
       <Section ground="sunken" aria-labelledby="how-we-work-heading">
-        <p className="eyebrow text-[var(--ground-ink-muted)]">How we work</p>
+        <p className="eyebrow eyebrow-pill">How we work</p>
         <h2 id="how-we-work-heading" className="mt-6 text-heading text-[var(--ground-ink)]">
           The same process, whoever you are
         </h2>

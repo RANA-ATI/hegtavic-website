@@ -29,7 +29,7 @@ export default function ContactPage() {
         <div className="grid gap-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-24">
           <ContactForm />
           <aside className="lg:border-l lg:border-[var(--ground-line)] lg:pl-12">
-            <h2 className="eyebrow text-[var(--ground-ink-faint)]">Direct</h2>
+            <h2 className="eyebrow eyebrow-pill">Direct</h2>
             <p className="mt-5">
               <a href={`mailto:${site.email}`} className="text-subheading text-[var(--ground-accent-ink)] underline-offset-4 hover:underline">
                 {site.email}

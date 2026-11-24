@@ -16,7 +16,7 @@ export const organizationSchema = () => ({
       alternateName: ["Hegtavic Tech Co", "Hegtavic Technologies"],
       slogan: site.tagline,
       url: site.url,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/icon.png"), width: 512, height: 512 },
+      logo: { "@type": "ImageObject", url: absoluteUrl("/logo-512.png"), width: 512, height: 512 },
       image: absoluteUrl("/og-default.png"),
       description: site.description,
       email: site.email,
@@ -43,11 +43,7 @@ export const organizationSchema = () => ({
         "Software engineering", "SaaS development", "Data engineering", "Cloud modernization",
         "Web development", "E-commerce development", "Mobile app development", "Search engine optimization",
       ],
-      award: [
-        "Clutch Top Computer Vision Company, Pakistan, 2024",
-        "Clutch Top Voice and Speech Recognition Company, Pakistan, 2024",
-      ],
-      sameAs: site.sameAs,
+      ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
     },
     {
       "@type": "WebSite",

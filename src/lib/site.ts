@@ -21,13 +21,8 @@ export const site = {
     { city: "Brisbane", region: "Queensland", country: "Australia", countryCode: "AU" },
     { city: "Surrey", region: "British Columbia", country: "Canada", countryCode: "CA" },
   ],
-  clutch: {
-    url: "https://clutch.co/profile/hegtavic-tech-co-private",
-    rating: 5.0,
-    reviews: 4,
-  },
-  /** Public profiles (LinkedIn, GitHub…). Strengthens the Organization entity in search. */
-  sameAs: ["https://clutch.co/profile/hegtavic-tech-co-private"],
+  /** Your own public profiles (e.g. LinkedIn). Strengthens the Organization entity in search. */
+  sameAs: [] as string[],
 } as const;
 
 export const nav = [

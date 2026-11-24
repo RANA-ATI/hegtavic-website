@@ -77,9 +77,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <h2 id="built-heading" className="text-heading text-[var(--ground-ink)]">
           What we built
         </h2>
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-lg border border-[var(--ground-line)] bg-[var(--ground-line)]">
+        <ul className="mt-10 grid gap-5">
           {c.built.map((b) => (
-            <li key={b.title} className="bg-[var(--ground-raised)] p-8">
+            <li key={b.title} className="card card-hover card-glow reveal overflow-hidden p-7">
               <h3 className="text-subheading text-[var(--ground-ink)]">{b.title}</h3>
               <p className="measure mt-3 leading-relaxed text-[var(--ground-ink-muted)]">{b.text}</p>
             </li>

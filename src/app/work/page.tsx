@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/lib/site";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 
 const description =
-  "Hegtavic case studies: AI automation, LLM document pipelines, resilient price monitoring, real-time healthcare interfaces and APIs, plus verified Clutch reviews.";
+  "Hegtavic case studies: AI automation, LLM document pipelines, resilient price monitoring, real-time healthcare interfaces and APIs, plus what our clients say.";
 
 export const metadata: Metadata = pageMeta({ title: "Selected Work & Case Studies", description, path: "/work" });
 
@@ -34,14 +34,14 @@ export default function WorkPage() {
         <h2 id="case-studies-heading" className="text-heading text-[var(--ground-ink)]">
           Case studies
         </h2>
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-lg border border-[var(--ground-line)] bg-[var(--ground-line)] lg:grid-cols-2">
+        <ul className="mt-10 grid gap-5 lg:grid-cols-2">
           {caseStudies.map((c) => (
-            <li key={c.slug} className="bg-[var(--ground-raised)]">
-              <Link className="flex h-full flex-col p-8 transition-colors duration-[var(--duration-base)] hover:bg-[var(--ground-sunken)]" href={`/work/${c.slug}`}>
+            <li key={c.slug} className="reveal">
+              <Link className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-7" href={`/work/${c.slug}`}>
                 <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-[var(--ground-accent-ink)]">{c.industry}</span>
                 <h3 className="mt-4 text-subheading text-[var(--ground-ink)]">{c.title}</h3>
                 <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]">{c.summary}</p>
-                <span className="mt-6 font-mono text-[0.8125rem] text-[var(--ground-accent-ink)]">Read the case study →</span>
+                <span className="mt-6 inline-flex items-center gap-2 text-[0.875rem] font-semibold text-[var(--accent-ink)]">Read the case study <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
               </Link>
             </li>
           ))}

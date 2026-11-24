@@ -335,7 +335,7 @@ export const expertise: Expertise[] = [
     keywords: ["SEO services", "technical SEO", "international SEO", "local SEO", "SEO agency"],
     faqs: [
       { q: "How long does SEO take to work?", a: "Technical fixes can show results within weeks; content and authority typically take three to six months to compound. Anyone promising guaranteed first-page rankings is promising something they do not control." },
-      { q: "What results have you achieved?", a: "For Al Shalal Pure Drinking Water, organic rankings on the first page of Google for main keywords led to regular enquiries and orders, as the client described in their verified Clutch review." },
+      { q: "What results have you achieved?", a: "For Al Shalal Pure Drinking Water, organic rankings on the first page of Google for main keywords led to regular enquiries and orders, as the client described in their review." },
     ],
   },
 ];

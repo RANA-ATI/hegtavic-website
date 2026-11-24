@@ -76,13 +76,13 @@ export default function AboutPage() {
       <WhySection />
 
       <Section ground="sunken" aria-labelledby="who-we-help-heading">
-        <p className="eyebrow text-[var(--ground-ink-muted)]">Who we help</p>
+        <p className="eyebrow eyebrow-pill">Who we help</p>
         <h2 id="who-we-help-heading" className="mt-6 text-heading text-[var(--ground-ink)]">
           Businesses at different stages
         </h2>
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-lg border border-[var(--ground-line)] bg-[var(--ground-line)] lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 lg:grid-cols-3">
           {whoWeHelp.map((w) => (
-            <li key={w.title} className="bg-[var(--ground-raised)] p-8">
+            <li key={w.title} className="card card-hover card-glow reveal overflow-hidden p-7">
               <h3 className="text-subheading text-[var(--ground-ink)]">{w.title}</h3>
               <p className="mt-3 leading-relaxed text-[var(--ground-ink-muted)]">{w.text}</p>
             </li>

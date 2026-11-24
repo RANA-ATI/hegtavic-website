@@ -4,18 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import logo from "@/assets/hegtavic-logo.png";
+import logoLight from "@/assets/hegtavic-logo.png";
+import logoDark from "@/assets/hegtavic-logo-dark.png";
 import { ArrowRight, Button, ChevronDown, Container } from "./ui";
 import { nav } from "@/lib/site";
 import { coreExpertise } from "@/lib/expertise";
+import { ExpertiseIcon } from "./ExpertiseIcon";
 
 const linkCls =
   "rounded-md px-3 py-2 text-[0.9375rem] text-[var(--ground-ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--ground-ink)] aria-[current=page]:text-[var(--ground-ink)]";
 
-export function Logo({ priority }: { priority?: boolean }) {
+/** tone="light" = white lettering for dark backgrounds; default for the current dark theme; "dark" = dark lettering for light backgrounds */
+export function Logo({ priority, tone = "light" }: { priority?: boolean; tone?: "dark" | "light" }) {
   return (
     <Link aria-label="Hegtavic — home" className="inline-flex shrink-0 items-center" href="/">
-      <Image src={logo} alt="Hegtavic — Embrace Technology" className="h-auto w-[150px] sm:w-[176px]" sizes="176px" priority={priority} />
+      <Image src={tone === "light" ? logoLight : logoDark} alt="Hegtavic — Embrace Technology" className="h-auto w-[150px] sm:w-[176px]" sizes="176px" priority={priority} />
     </Link>
   );
 }
@@ -59,7 +62,7 @@ export function Header() {
   const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
 
   return (
-    <header data-ground="dark" className="sticky top-0 z-50 border-b border-[var(--ground-line)]">
+    <header data-ground="light" className="sticky top-0 z-50 border-b border-[var(--ground-line)] bg-[var(--glass)] backdrop-blur-xl">
       <Container>
         <div className="flex h-[72px] items-center justify-between gap-8">
           <Logo priority />
@@ -102,23 +105,28 @@ export function Header() {
                   hidden={!menuOpen}
                   className="absolute left-0 top-full w-[36rem] pt-3 motion-safe:animate-[fadeIn_var(--duration-base)_var(--ease-out-quart)]"
                 >
-                  <div className="rounded-lg border border-[var(--ground-line)] bg-[var(--ground-raised)] p-2 shadow-2xl shadow-black/40">
+                  <div className="rounded-2xl border border-[var(--ground-line)] bg-[var(--ground-raised)] p-2 shadow-[0_30px_70px_-25px_rgba(15,21,18,.35),0_0_60px_-30px_rgba(108,189,77,.45)] backdrop-blur-xl">
                     <ul className="grid grid-cols-2 gap-1">
                       {coreExpertise.map((e) => (
                         <li key={e.slug}>
                           <Link
-                            className="block rounded-md p-3 transition-colors duration-[var(--duration-fast)] hover:bg-[var(--ground-sunken)]"
+                            className="flex gap-3 rounded-xl p-3 transition-colors duration-[var(--duration-fast)] hover:bg-[var(--tint-strong)]"
                             href={`/expertise/${e.slug}`}
                             aria-current={current(`/expertise/${e.slug}`)}
                           >
-                            <span className="block text-[0.9375rem] font-medium text-[var(--ground-ink)]">{e.name}</span>
-                            <span className="mt-1 block text-[0.8125rem] leading-snug text-[var(--ground-ink-muted)]">{e.menu}</span>
+                            <span className="icon-tile size-9 shrink-0 rounded-lg">
+                              <ExpertiseIcon slug={e.slug} className="size-4" />
+                            </span>
+                            <span>
+                              <span className="block text-[0.9375rem] font-medium text-[var(--ground-ink)]">{e.name}</span>
+                              <span className="mt-1 block text-[0.8125rem] leading-snug text-[var(--ground-ink-muted)]">{e.menu}</span>
+                            </span>
                           </Link>
                         </li>
                       ))}
                     </ul>
                     <Link
-                      className="mt-1 flex items-center gap-2 rounded-md border-t border-[var(--ground-line)] p-3 pt-4 text-[0.875rem] font-medium text-[var(--ground-accent-ink)] hover:bg-[var(--ground-sunken)]"
+                      className="mt-1 flex items-center gap-2 rounded-xl border-t border-[var(--ground-line)] p-3 pt-4 text-[0.875rem] font-semibold text-[var(--accent-ink)] hover:bg-[var(--tint-strong)]"
                       href="/expertise"
                     >
                       All expertise
@@ -167,7 +175,7 @@ export function Header() {
       </Container>
 
       {mobileOpen && (
-        <div id="mobile-menu" data-ground="dark" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto lg:hidden">
+        <div id="mobile-menu" data-ground="light" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto lg:hidden">
           <Container className="py-8">
             <nav aria-label="Mobile">
               <p className="eyebrow text-[var(--ground-ink-faint)]">Expertise</p>

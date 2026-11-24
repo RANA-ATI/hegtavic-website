@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Eyebrow, FinalCta, PageHero, Section, SectionIntro, StackTags, TermList } from "@/components/ui";
-import { FaqSection } from "@/components/sections";
+import { FaqSection, ExpertiseIcon } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
 import { expertise, getExpertise } from "@/lib/expertise";
 import { caseStudies } from "@/lib/work";
@@ -61,7 +61,7 @@ export default async function ExpertiseDetail({ params }: PageProps<"/expertise/
         <SectionIntro className="max-w-3xl" eyebrow="How we work" id="approach-heading" title="Our approach" />
         <div className="mt-14 grid gap-10 lg:grid-cols-2">
           {e.approach.map((a, i) => (
-            <article key={a.title} className="rounded-lg border border-[var(--ground-line)] bg-[var(--ground-raised)] p-8">
+            <article key={a.title} className="card card-hover card-glow reveal overflow-hidden p-7">
               <span className="font-mono text-[0.75rem] tracking-[0.14em] text-[var(--ground-ink-faint)]">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-5 text-subheading text-[var(--ground-ink)]">{a.title}</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]">{a.text}</p>
@@ -72,16 +72,16 @@ export default async function ExpertiseDetail({ params }: PageProps<"/expertise/
 
       {work.length > 0 && (
         <Section ground="dark" tight aria-labelledby="in-practice-heading">
-          <h2 id="in-practice-heading" className="eyebrow text-[var(--ground-ink-faint)]">
+          <h2 id="in-practice-heading" className="eyebrow eyebrow-pill">
             In practice
           </h2>
-          <ul className="mt-6 grid gap-px overflow-hidden rounded-lg border border-[var(--ground-line)] bg-[var(--ground-line)] lg:grid-cols-2">
+          <ul className="mt-6 grid gap-5 lg:grid-cols-2">
             {work.map((c) => (
-              <li key={c.slug} className="bg-[var(--ground-raised)]">
-                <Link className="flex h-full flex-col p-8 transition-colors duration-[var(--duration-base)] hover:bg-[var(--ground-sunken)]" href={`/work/${c.slug}`}>
+              <li key={c.slug} className="reveal">
+                <Link className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-7" href={`/work/${c.slug}`}>
                   <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-[var(--ground-accent-ink)]">{c.industry}</span>
                   <h3 className="mt-4 text-subheading text-[var(--ground-ink)]">{c.title}</h3>
-                  <span className="mt-6 font-mono text-[0.8125rem] text-[var(--ground-accent-ink)]">Read the case study →</span>
+                  <span className="mt-6 inline-flex items-center gap-2 text-[0.875rem] font-semibold text-[var(--accent-ink)]">Read the case study <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
                 </Link>
               </li>
             ))}
@@ -92,17 +92,18 @@ export default async function ExpertiseDetail({ params }: PageProps<"/expertise/
       <FaqSection faqs={e.faqs} title={`${e.name}: common questions`} />
 
       <Section ground="light" tight className="border-t border-[var(--ground-line)]" aria-labelledby="related-heading">
-        <h2 id="related-heading" className="eyebrow text-[var(--ground-ink-faint)]">
+        <h2 id="related-heading" className="eyebrow eyebrow-pill">
           Related expertise
         </h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-3">
           {related.map((r) => (
             <li key={r.slug}>
               <Link
-                className="block rounded-lg border border-[var(--ground-line)] p-6 transition-colors duration-[var(--duration-base)] hover:border-[var(--ground-line-strong)]"
+                className="card card-hover card-glow group flex items-center gap-4 overflow-hidden p-6"
                 href={`/expertise/${r.slug}`}
               >
-                <h3 className="text-[1rem] font-medium text-[var(--ground-ink)]">{r.name}</h3>
+                <span className="icon-tile size-10 shrink-0 rounded-xl"><ExpertiseIcon slug={r.slug} className="size-5" /></span>
+                <h3 className="text-[1rem] font-semibold text-[var(--ground-ink)]">{r.name}</h3>
               </Link>
             </li>
           ))}

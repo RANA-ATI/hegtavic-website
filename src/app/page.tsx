@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Button, Container, Eyebrow, FinalCta, Section, SectionIntro, StackTags, TermList } from "@/components/ui";
+import { Brain, CodeXml, Database, Users } from "lucide-react";
+import { HeroVisual } from "@/components/HeroVisual";
 import { ExpertiseGrid, FlowDiagram, PartnershipCards, PhilosophySection, ProcessSection, ProjectsGrid, WhySection } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
 import { coreExpertise, expertise } from "@/lib/expertise";
@@ -25,17 +27,18 @@ export default function Home() {
       <JsonLd data={webPageSchema({ path: "/", name: site.title, description: site.description })} />
 
       {/* Hero */}
-      <section data-ground="dark" className="relative overflow-hidden">
-        <div className="bg-grid pointer-events-none absolute inset-0 opacity-[0.55] [mask-image:radial-gradient(120%_90%_at_15%_0%,black,transparent_70%)]" aria-hidden />
-        <div className="pointer-events-none absolute -left-40 -top-56 h-[34rem] w-[34rem] rounded-full bg-brand-green opacity-[0.07] blur-[120px]" aria-hidden />
+      <section data-ground="light" className="relative overflow-hidden">
+        <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
+        <div className="pointer-events-none absolute -left-40 top-10 h-[30rem] w-[30rem] rounded-full bg-brand-500/15 blur-[120px]" aria-hidden />
+        <div className="pointer-events-none absolute -right-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-sky-400/10 blur-[120px]" aria-hidden />
         <Container className="relative">
-          <div className="grid items-center gap-16 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-28">
+          <div className="grid items-center gap-12 pb-16 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-20">
             <div>
-              <Eyebrow>Technology &amp; AI Engineering Partner</Eyebrow>
-              <h1 className="mt-6 text-display-xl text-[var(--ground-ink)]">
+              <Eyebrow dot>Technology &amp; AI Engineering Partner</Eyebrow>
+              <h1 className="mt-7 text-display-xl text-[var(--ground-ink)]">
                 Build Smarter.
                 <br />
-                Scale Faster.
+                <span className="text-gradient">Scale Faster.</span>
               </h1>
               <p className="measure mt-7 text-lede text-[var(--ground-ink-muted)]">
                 AI and software engineering solutions built around your business. We help organizations solve complex problems, modernize technology and build intelligent products that create measurable value.
@@ -48,45 +51,30 @@ export default function Home() {
               </div>
               <p className="mt-6 text-[0.875rem] text-[var(--ground-ink-faint)]">Tell us what you’re building, improving or trying to solve.</p>
             </div>
-            <div className="relative">
-              <div className="rounded-lg border border-[var(--ground-line)] bg-[var(--ground-raised)]/60 p-6 backdrop-blur-sm sm:p-8">
-                <FlowDiagram
-                  id="hero-diagram"
-                  title="How an engagement runs: your goals, existing systems and domain knowledge feed an engineering team, which ships to production and is measured, with what is learned feeding back into the next iteration."
-                  inputsLabel="Your side"
-                  inputs={["goals", "systems", "domain"]}
-                  core="engineering"
-                  coreSub="build · verify"
-                  output="production"
-                  outputSub="measured"
-                  bottomLabel="What you get"
-                  result="working software"
-                  resultSub="tested · documented · handed over"
-                  badge="you own it"
-                  loop="iteration"
-                />
-              </div>
-            </div>
+            <HeroVisual />
           </div>
         </Container>
       </section>
 
       {/* Pillars */}
-      <section data-ground="dark" aria-label="Core technical capabilities" className="border-y border-[var(--ground-line)] bg-[var(--ground-sunken)]">
+      <section data-ground="sunken" aria-label="Core technical capabilities" className="relative border-y border-[var(--ground-line)]">
         <Container>
-          <div className="py-10">
-            <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-              {pillars.map((p) => (
-                <li key={p.title} className="flex items-start gap-2.5">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-green" aria-hidden />
+          <ul className="grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+            {pillars.map((p, i) => {
+              const I = [Brain, CodeXml, Database, Users][i % 4];
+              return (
+                <li key={p.title} className="card card-hover reveal flex items-start gap-4 p-5">
+                  <span className="icon-tile size-11 shrink-0 rounded-xl">
+                    <I className="size-5" aria-hidden />
+                  </span>
                   <span>
-                    <span className="block text-subheading font-medium text-[var(--ground-ink)]">{p.title}</span>
+                    <span className="block text-subheading text-[var(--ground-ink)]">{p.title}</span>
                     <span className="mt-1 block text-[0.875rem] leading-relaxed text-[var(--ground-ink-muted)]">{p.text}</span>
                   </span>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         </Container>
       </section>
 
@@ -136,13 +124,13 @@ export default function Home() {
           <div className={`grid gap-12 lg:grid-cols-2 lg:gap-20 ${e.home!.reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
             <div>
               <Eyebrow>{e.home!.eyebrow}</Eyebrow>
-              <h2 id={`capability-${e.slug}`} className="mt-5 text-heading text-[var(--ground-ink)]">
+              <h2 id={`capability-${e.slug}`} className="mt-6 text-heading text-[var(--ground-ink)]">
                 {e.home!.heading}
               </h2>
               <p className="measure mt-5 text-lede text-[var(--ground-ink-muted)]">{e.card}</p>
               <StackTags items={e.home!.stack} className="mt-8" />
               <Link
-                className="mt-9 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-[var(--ground-accent-ink)] underline-offset-4 hover:underline"
+                className="mt-9 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline"
                 href={`/expertise/${e.slug}`}
               >
                 {e.name}
@@ -151,7 +139,7 @@ export default function Home() {
             </div>
             <div>
               {e.home!.diagram === "genai" ? (
-                <div className="rounded-lg border border-[var(--ground-line)] bg-[var(--ground-raised)] p-6 sm:p-8">
+                <div className="card reveal p-6 shadow-[0_30px_80px_-30px_rgba(108,189,77,.35)] sm:p-8">
                   <FlowDiagram
                     id="genai-diagram"
                     title="A delivery pipeline: data sources feed a model and retrieval layer, which serve an application, with evaluation feeding back into the model."

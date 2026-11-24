@@ -40,7 +40,7 @@ export default function ExpertisePage() {
         </h2>
         <ExpertiseGrid items={coreExpertise} />
         <div className="mt-12 border-t border-[var(--ground-line)] pt-8">
-          <p className="eyebrow text-[var(--ground-ink-faint)]">Also delivered</p>
+          <p className="eyebrow eyebrow-pill">Also delivered</p>
           <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
             {alsoExpertise.map((e) => (
               <li key={e.slug}>

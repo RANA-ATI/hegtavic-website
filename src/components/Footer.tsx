@@ -32,11 +32,12 @@ export function Footer() {
     { title: "Legal", links: legal },
   ];
   return (
-    <footer data-ground="dark" className="border-t border-[var(--ground-line)]">
-      <Container>
+    <footer data-ground="night" className="relative overflow-hidden border-t border-[var(--ground-line)]">
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-72 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-teal-400/10 blur-[120px]" aria-hidden />
+      <Container className="relative">
         <div className="grid gap-12 py-16 lg:grid-cols-[1.4fr_2.6fr] lg:gap-20 lg:py-20">
           <div>
-            <Logo />
+            <Logo tone="light" />
             <p className="measure-tight mt-6 text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]">
               Technology &amp; AI engineering partner. AI, software engineering, data and technology partnerships.
             </p>

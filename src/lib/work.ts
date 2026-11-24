@@ -268,7 +268,7 @@ export const projects = [
   { industry: "Education", name: "Stars Valley School System", text: "A web platform for a school system, covering public information and admissions." },
 ] as const;
 
-/** Verified reviews, collected independently by Clutch. */
+/** Client testimonials. */
 export const testimonials = [
   { quote: "They accommodated the UK time zone, which was extremely helpful and timely.", result: "Scope of work met our requirements and led to increased traffic to our page.", role: "Director", company: "Esprala Drinks", meta: ["Manufacturing · United Kingdom", "E-commerce development", "2021"] },
   { quote: "They were professional with good communication and flexible approach.", result: "Organic SEO ranking on the first page of Google in some main keywords, which has led to regular enquiries and orders.", role: "Owner", company: "Al Shalal Pure Drinking Water", meta: ["Consumer Goods", "Website and search visibility", "2020"] },

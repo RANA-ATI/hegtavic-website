@@ -37,14 +37,6 @@ export default function PartnershipPage() {
                 <dt className="text-subheading text-[var(--ground-ink)]">{it.title}</dt>
                 <dd className="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]">
                   {it.text}
-                  {"link" in it && (
-                    <>
-                      {" "}
-                      <a href={it.link.href} target="_blank" rel="noopener" className="whitespace-nowrap text-[var(--ground-accent-ink)] underline underline-offset-4">
-                        {it.link.label}
-                      </a>
-                    </>
-                  )}
                 </dd>
               </div>
             ))}
