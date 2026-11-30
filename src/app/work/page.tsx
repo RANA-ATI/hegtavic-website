@@ -18,7 +18,7 @@ export default function WorkPage() {
     <>
       <JsonLd
         data={[
-          breadcrumbSchema([{ name: "Work", path: "/work" }]),
+          breadcrumbSchema([{ name: "Case Studies", path: "/work" }]),
           {
             ...webPageSchema({ path: "/work", name: "Selected Work", description, type: "CollectionPage" }),
             mainEntity: {
@@ -28,7 +28,7 @@ export default function WorkPage() {
           },
         ]}
       />
-      <PageHero eyebrow="Proof" title="Selected Work" lede="A selection of technology solutions we have designed and developed for our clients." />
+      <PageHero eyebrow="Case Studies" title="Selected Work" lede="A selection of technology solutions we have designed and developed for our clients." />
 
       <Section ground="light" aria-labelledby="case-studies-heading">
         <h2 id="case-studies-heading" className="text-heading text-[var(--ground-ink)]">

@@ -1,74 +1,214 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "./Header";
-import { Container } from "./ui";
-import { expertise } from "@/lib/expertise";
+import { Flag } from "./Flag";
+import { ArrowRight, Container } from "./ui";
+import { coreExpertise } from "@/lib/expertise";
+import { awards } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const linkCls =
-  "inline-block py-3 text-[0.9375rem] text-[var(--ground-ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--ground-ink)]";
+  "inline-block py-1.5 text-[0.875rem] text-[var(--ground-ink-muted)] transition-colors duration-200 hover:text-[var(--ground-ink)]";
+const headCls = "eyebrow text-[var(--ground-ink-faint)]";
 
-const company = [
+const explore = [
+  ["/", "Home"],
+  ["/work", "Case Studies"],
+  ["/partners", "Partners"],
   ["/about", "About"],
-  ["/work", "Selected Work"],
-  ["/partnership", "Partnership"],
   ["/careers", "Careers"],
   ["/contact", "Contact"],
 ] as const;
 
-const legal = [
+const company = [
+  ["/about", "About Us"],
   ["/privacy", "Privacy Policy"],
   ["/terms", "Terms of Service"],
 ] as const;
+
+/** A compact selection of award badges for the footer (images only, no outbound links) */
+const footerBadges = [0, 1, 2, 3, 4, 6].map((i) => awards[i]);
 
 async function Year() {
   "use cache";
   return <>{new Date().getFullYear()}</>;
 }
 
-export function Footer() {
-  const columns = [
-    { title: "Expertise", links: expertise.filter((e) => e.tier === "core" || e.slug === "digital-platforms").map((e) => [`/expertise/${e.slug}`, e.name] as const) },
-    { title: "Company", links: company },
-    { title: "Legal", links: legal },
-  ];
+function LinkColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: readonly (readonly [string, string])[];
+}) {
   return (
-    <footer data-ground="night" className="relative overflow-hidden border-t border-[var(--ground-line)]">
-      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-72 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-teal-400/10 blur-[120px]" aria-hidden />
+    <nav aria-label={title}>
+      <h2 className={headCls}>{title}</h2>
+      <ul className="mt-4">
+        {links.map(([href, label]) => (
+          <li key={`${href}-${label}`}>
+            <Link className={linkCls} href={href}>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export function Footer() {
+  const phoneFor = (country: string) =>
+    site.phones.find((p) => p.label === country);
+  return (
+    <footer
+      data-ground="night"
+      className="relative overflow-hidden border-t border-[var(--ground-line)]"
+    >
+      <div
+        className="pointer-events-none absolute -bottom-40 left-1/2 h-72 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-brand-500/10 blur-[120px]"
+        aria-hidden
+      />
       <Container className="relative">
-        <div className="grid gap-12 py-16 lg:grid-cols-[1.4fr_2.6fr] lg:gap-20 lg:py-20">
+        {/* Brand row */}
+        <div className="flex flex-col gap-8 border-b border-[var(--ground-line)] py-14 md:flex-row md:items-center md:justify-between">
           <div>
             <Logo tone="light" />
-            <p className="measure-tight mt-6 text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]">
-              Technology &amp; AI engineering partner. AI, software engineering, data and technology partnerships.
-            </p>
-            <p className="mt-6 text-[0.9375rem]">
-              <a className="text-[var(--ground-ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--ground-ink)]" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
+            <p className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]">
+              <span className="block text-[1.0625rem] font-semibold text-[var(--ground-ink)]">
+                {site.slogan}
+              </span>
+              <span className="mt-1 block">
+                Your AI-native engineering partner, from first idea to
+                production.
+              </span>
             </p>
           </div>
-          <div className="grid gap-10 sm:grid-cols-3">
-            {columns.map((col) => (
-              <nav key={col.title} aria-label={col.title}>
-                <h2 className="eyebrow text-[var(--ground-ink-faint)]">{col.title}</h2>
-                <ul className="mt-4 space-y-0.5">
-                  {col.links.map(([href, label]) => (
-                    <li key={href}>
-                      <Link className={linkCls} href={href}>
-                        {label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
+          <Link
+            href="/contact#book-a-call"
+            className="group inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-brand-500 px-6 text-[0.875rem] font-semibold text-graphite transition-colors duration-200 hover:bg-brand-400 md:self-auto"
+          >
+            Book a call
+            <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
+        {/* Link columns */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-3 lg:grid-cols-[1fr_1.4fr_1fr_1.2fr_1.3fr]">
+          <LinkColumn title="Explore" links={explore} />
+          <LinkColumn
+            title="Services"
+            links={[
+              ...coreExpertise.map(
+                (e) => [`/expertise/${e.slug}`, e.name] as const,
+              ),
+              ["/expertise", "All services"] as const,
+            ]}
+          />
+          <LinkColumn title="Company" links={company} />
+
+          <div>
+            <h2 className={headCls}>Get in touch</h2>
+            <dl className="mt-4 space-y-4 text-[0.875rem]">
+              <div>
+                <dt className="text-[var(--ground-ink-faint)]">
+                  Project inquiries
+                </dt>
+                <dd className="mt-0.5">
+                  <a
+                    className="text-[var(--ground-ink)] underline-offset-4 hover:text-[var(--accent-ink)] hover:underline"
+                    href={`mailto:${site.email}`}
+                  >
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[var(--ground-ink-faint)]">Careers</dt>
+                <dd className="mt-0.5">
+                  <Link
+                    className="text-[var(--ground-ink)] underline-offset-4 hover:text-[var(--accent-ink)] hover:underline"
+                    href="/careers"
+                  >
+                    Open roles
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <h2 className={headCls}>Offices and contacts</h2>
+            <ul className="mt-4 space-y-4 text-[0.875rem]">
+              {site.offices.map((o) => {
+                const phone = phoneFor(o.country);
+                return (
+                  <li key={o.city}>
+                    <span className="flex items-center gap-2 text-[var(--ground-ink)]">
+                      <Flag code={o.countryCode} label={o.country} />
+                      {o.country}
+                    </span>
+                    <span className="block text-[var(--ground-ink-faint)]">
+                      {o.city}, {o.region}
+                    </span>
+                    {phone && (
+                      <a
+                        className="mt-0.5 block text-[var(--ground-ink-muted)] hover:text-[var(--accent-ink)]"
+                        href={`tel:${phone.tel}`}
+                      >
+                        {phone.display}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-4 border-t border-[var(--ground-line)] py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[0.8125rem] text-[var(--ground-ink-faint)]">
-            © <Year /> Hegtavic Tech Co. All rights reserved.
+
+        {/* Certified & verified */}
+        <div className="flex flex-col gap-6 border-t border-[var(--ground-line)] py-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className={headCls}>Certified &amp; verified</h2>
+            <p className="mt-2 text-[0.875rem] text-[var(--ground-ink-muted)]">
+              <span className="font-semibold text-[var(--ground-ink)]">
+                5.0
+              </span>{" "}
+              average client review rating · 17 industry awards
+            </p>
+          </div>
+          <ul className="flex flex-wrap items-center gap-4">
+            {footerBadges.map((b) => (
+              <li key={b.src}>
+                <Image
+                  src={b.src}
+                  alt={b.alt}
+                  width={b.w}
+                  height={240}
+                  className="h-16 w-auto opacity-90 transition-opacity hover:opacity-100"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Legal line */}
+        <div className="flex flex-col gap-3 border-t border-[var(--ground-line)] py-7 text-[0.8125rem] text-[var(--ground-ink-faint)] sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <Year /> {site.legalName}. All rights reserved.
           </p>
-          <p className="eyebrow text-[var(--ground-accent-ink)]">{site.tagline}</p>
+          <ul className="flex items-center gap-4">
+            {site.offices.map((o) => (
+              <li key={o.city} className="flex items-center gap-1.5">
+                <Flag
+                  code={o.countryCode}
+                  label={o.country}
+                  className="h-3 w-auto"
+                />
+                {o.city}
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </footer>

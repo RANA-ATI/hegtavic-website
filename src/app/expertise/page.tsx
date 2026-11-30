@@ -22,7 +22,7 @@ export default function ExpertisePage() {
     <>
       <JsonLd
         data={[
-          breadcrumbSchema([{ name: "Expertise", path: "/expertise" }]),
+          breadcrumbSchema([{ name: "Services", path: "/expertise" }]),
           {
             ...webPageSchema({ path: "/expertise", name: "Our Technology Expertise", description, type: "CollectionPage" }),
             mainEntity: {
@@ -32,7 +32,7 @@ export default function ExpertisePage() {
           },
         ]}
       />
-      <PageHero eyebrow="Expertise" title="Our Technology Expertise" lede="Deep technical capabilities to help you build, modernize and scale." />
+      <PageHero eyebrow="Services" title="Our Technology Expertise" lede="Deep technical capabilities to help you build, modernize and scale." />
 
       <Section ground="light" aria-labelledby="capabilities-list-heading">
         <h2 id="capabilities-list-heading" className="sr-only">

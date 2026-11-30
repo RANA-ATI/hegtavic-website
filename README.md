@@ -16,7 +16,7 @@ npm run build && npm start  # production
 | Company details, email, phones, Clutch, social profiles (`sameAs`) | `src/lib/site.ts` |
 | Expertise pages (copy, approach, FAQs, SEO title/description) | `src/lib/expertise.ts` |
 | Case studies, client projects, Clutch testimonials | `src/lib/work.ts` |
-| Process, partnership, principles, industries | `src/lib/content.ts` |
+| Process, partner models, principles, industries | `src/lib/content.ts` |
 | Open roles (+ Google Jobs markup) | `src/app/careers/page.tsx` |
 | Design tokens | `src/app/globals.css` |
 

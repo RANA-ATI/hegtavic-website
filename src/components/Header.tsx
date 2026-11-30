@@ -6,19 +6,25 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import logoLight from "@/assets/hegtavic-logo.png";
 import logoDark from "@/assets/hegtavic-logo-dark.png";
-import { ArrowRight, Button, ChevronDown, Container } from "./ui";
+import { ArrowRight, ChevronDown, Container } from "./ui";
 import { nav } from "@/lib/site";
 import { coreExpertise } from "@/lib/expertise";
 import { ExpertiseIcon } from "./ExpertiseIcon";
 
-const linkCls =
-  "rounded-md px-3 py-2 text-[0.9375rem] text-[var(--ground-ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--ground-ink)] aria-[current=page]:text-[var(--ground-ink)]";
+/** Nav link: plain text; a 1px underline grows from the left on hover; the current page keeps a green underline */
+const underline =
+  "relative after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-[var(--ground-ink)] after:transition-[width] after:duration-300 after:ease-[var(--ease-out-quart)] hover:after:w-full";
+const linkCls = `${underline} py-1 text-[0.9375rem] text-[#3a3e41] transition-colors duration-200 hover:text-[var(--ground-ink)] aria-[current=page]:text-[var(--ground-ink)] aria-[current=page]:after:w-full aria-[current=page]:after:bg-brand-500`;
+const pillSecondary =
+  "inline-flex h-[38px] items-center justify-center rounded-full border border-[var(--ground-line-strong)] bg-[var(--ground-raised)] px-[18px] text-[0.875rem] font-medium text-[var(--ground-ink)] transition-colors duration-200 hover:border-[var(--ground-ink)]";
+const pillPrimary =
+  "group inline-flex h-[38px] items-center justify-center gap-2 rounded-full bg-graphite px-[18px] text-[0.875rem] font-medium text-white transition-colors duration-200 hover:bg-[#2b2f32]";
 
 /** tone="light" = white lettering for dark backgrounds; default for the current dark theme; "dark" = dark lettering for light backgrounds */
-export function Logo({ priority, tone = "light" }: { priority?: boolean; tone?: "dark" | "light" }) {
+export function Logo({ priority, tone = "dark" }: { priority?: boolean; tone?: "dark" | "light" }) {
   return (
     <Link aria-label="Hegtavic — home" className="inline-flex shrink-0 items-center" href="/">
-      <Image src={tone === "light" ? logoLight : logoDark} alt="Hegtavic — Embrace Technology" className="h-auto w-[150px] sm:w-[176px]" sizes="176px" priority={priority} />
+      <Image src={tone === "light" ? logoLight : logoDark} alt="Hegtavic — Embrace Technology" className="h-auto w-[140px] sm:w-[158px]" sizes="158px" priority={priority} />
     </Link>
   );
 }
@@ -62,13 +68,18 @@ export function Header() {
   const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
 
   return (
-    <header data-ground="light" className="sticky top-0 z-50 border-b border-[var(--ground-line)] bg-[var(--glass)] backdrop-blur-xl">
-      <Container>
+    <header data-ground="light" className="sticky top-0 z-50 border-b border-[var(--ground-line)] bg-white/90 backdrop-blur-[14px]">
+      <Container className="lg:max-w-[85.5rem]">
         <div className="flex h-[72px] items-center justify-between gap-8">
           <Logo priority />
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-8 xl:gap-10">
+              <li>
+                <Link className={linkCls} href="/" aria-current={pathname === "/" ? "page" : undefined}>
+                  Home
+                </Link>
+              </li>
               <li
                 className="relative"
                 ref={menuRef}
@@ -93,17 +104,17 @@ export function Header() {
                     }
                     setMenuOpen((v) => !v);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-[0.9375rem] transition-colors duration-[var(--duration-fast)] hover:text-[var(--ground-ink)] ${
-                    current("/expertise") ? "text-[var(--ground-ink)]" : "text-[var(--ground-ink-muted)]"
-                  }`}
+                  className={`${underline} inline-flex items-center gap-1.5 py-1 text-[0.9375rem] transition-colors duration-200 hover:text-[var(--ground-ink)] ${
+                    current("/expertise") ? "text-[var(--ground-ink)] after:w-full after:bg-brand-500" : "text-[#3a3e41]"
+                  } ${menuOpen ? "text-[var(--ground-ink)] after:w-full" : ""}`}
                 >
-                  Expertise
+                  Services
                   <ChevronDown className={`transition-transform duration-[var(--duration-fast)] ${menuOpen ? "rotate-180" : ""}`} />
                 </button>
                 <div
                   id="expertise-menu"
                   hidden={!menuOpen}
-                  className="absolute left-0 top-full w-[36rem] pt-3 motion-safe:animate-[fadeIn_var(--duration-base)_var(--ease-out-quart)]"
+                  className="absolute -left-4 top-full w-[36rem] pt-5 motion-safe:animate-[fadeIn_var(--duration-base)_var(--ease-out-quart)]"
                 >
                   <div className="rounded-2xl border border-[var(--ground-line)] bg-[var(--ground-raised)] p-2 shadow-[0_30px_70px_-25px_rgba(15,21,18,.35),0_0_60px_-30px_rgba(108,189,77,.45)] backdrop-blur-xl">
                     <ul className="grid grid-cols-2 gap-1">
@@ -129,7 +140,7 @@ export function Header() {
                       className="mt-1 flex items-center gap-2 rounded-xl border-t border-[var(--ground-line)] p-3 pt-4 text-[0.875rem] font-semibold text-[var(--accent-ink)] hover:bg-[var(--tint-strong)]"
                       href="/expertise"
                     >
-                      All expertise
+                      All services
                       <ArrowRight />
                     </Link>
                   </div>
@@ -145,10 +156,14 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden lg:block">
-            <Button href="/contact" size="md">
-              LET&apos;S TALK
-            </Button>
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <Link href="/contact" className={`${pillSecondary} hidden xl:inline-flex`}>
+              Contact us
+            </Link>
+            <Link href="/contact#book-a-call" className={pillPrimary}>
+              Book a call
+              <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
           <div className="lg:hidden">
@@ -178,7 +193,7 @@ export function Header() {
         <div id="mobile-menu" data-ground="light" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto lg:hidden">
           <Container className="py-8">
             <nav aria-label="Mobile">
-              <p className="eyebrow text-[var(--ground-ink-faint)]">Expertise</p>
+              <p className="eyebrow text-[var(--ground-ink-faint)]">Services</p>
               <ul className="mt-3">
                 {coreExpertise.map((e) => (
                   <li key={e.slug}>
@@ -189,11 +204,16 @@ export function Header() {
                 ))}
                 <li>
                   <Link className="mt-1 inline-flex items-center gap-2 py-2.5 text-[0.9375rem] font-medium text-[var(--ground-accent-ink)]" href="/expertise">
-                    All expertise <ArrowRight />
+                    All services <ArrowRight />
                   </Link>
                 </li>
               </ul>
               <ul className="mt-6 border-t border-[var(--ground-line)] pt-4">
+                <li>
+                  <Link className="block py-3 text-subheading text-[var(--ground-ink)]" href="/" aria-current={pathname === "/" ? "page" : undefined}>
+                    Home
+                  </Link>
+                </li>
                 {nav.map((n) => (
                   <li key={n.href}>
                     <Link className="block py-3 text-subheading text-[var(--ground-ink)]" href={n.href} aria-current={current(n.href)}>
@@ -202,9 +222,14 @@ export function Header() {
                   </li>
                 ))}
               </ul>
-              <Button href="/contact" className="mt-8 w-full">
-                LET&apos;S TALK
-              </Button>
+              <div className="mt-8 grid gap-3">
+                <Link href="/contact#book-a-call" className={`${pillPrimary} h-12 w-full text-[0.9375rem]`}>
+                  Book a call <ArrowRight />
+                </Link>
+                <Link href="/contact" className={`${pillSecondary} h-12 w-full text-[0.9375rem]`}>
+                  Contact us
+                </Link>
+              </div>
             </nav>
           </Container>
         </div>

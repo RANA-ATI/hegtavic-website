@@ -6,6 +6,9 @@ export const site = {
   name: "Hegtavic",
   legalName: "Hegtavic Tech Co (Pvt) Ltd",
   tagline: "Embrace Technology",
+  slogan: "Touching Hearts by Embracing Technology",
+  /** HEGTAVIC as an acronym */
+  acronym: ["Helping", "Enterprises", "Grow", "Through", "Advanced", "Value-Driven", "Intelligent", "Computing"],
   title: "Hegtavic — Technology & AI Engineering Partner",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.hegtavic.com").replace(/\/$/, ""),
   description:
@@ -19,15 +22,15 @@ export const site = {
   offices: [
     { city: "Lahore", region: "Punjab", country: "Pakistan", countryCode: "PK" },
     { city: "Brisbane", region: "Queensland", country: "Australia", countryCode: "AU" },
-    { city: "Surrey", region: "British Columbia", country: "Canada", countryCode: "CA" },
+    { city: "Surrey", region: "England", country: "United Kingdom", countryCode: "GB" },
   ],
   /** Your own public profiles (e.g. LinkedIn). Strengthens the Organization entity in search. */
   sameAs: [] as string[],
 } as const;
 
 export const nav = [
-  { href: "/work", label: "Work" },
-  { href: "/partnership", label: "Partnership" },
+  { href: "/work", label: "Case Studies" },
+  { href: "/partners", label: "Partners" },
   { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
 ] as const;

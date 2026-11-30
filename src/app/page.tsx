@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Button, Container, Eyebrow, FinalCta, Section, SectionIntro, StackTags, TermList } from "@/components/ui";
-import { Brain, CodeXml, Database, Users } from "lucide-react";
+import { Check } from "lucide-react";
+import {
+  Button,
+  Container,
+  Eyebrow,
+  Section,
+  SectionIntro,
+} from "@/components/ui";
 import { HeroVisual } from "@/components/HeroVisual";
-import { ExpertiseGrid, FlowDiagram, PartnershipCards, PhilosophySection, ProcessSection, ProjectsGrid, WhySection } from "@/components/sections";
+import {
+  AwardsSection,
+  CapabilityPillars,
+  CaseStudyCards,
+  ClientStrip,
+  PartnershipCards,
+  ProofSection,
+  WhoWeAre,
+} from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
-import { coreExpertise, expertise } from "@/lib/expertise";
-import { pillars } from "@/lib/content";
+import { ContactForm } from "@/app/contact/ContactForm";
 import { pageMeta } from "@/lib/seo";
 import { webPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -17,189 +29,162 @@ export const metadata: Metadata = pageMeta({
   description:
     "Hegtavic is an AI and software engineering company building machine learning, generative AI, software products, data platforms and dedicated engineering teams.",
   path: "/",
-  keywords: ["AI engineering company", "software engineering company", "generative AI development", "machine learning development", "dedicated engineering teams", "Hegtavic"],
+  keywords: [
+    "AI engineering company",
+    "software engineering company",
+    "generative AI development",
+    "machine learning development",
+    "dedicated engineering teams",
+    "Hegtavic",
+  ],
 });
 
+const nextSteps = [
+  "We reply within two working days.",
+  "A 30-minute call to understand the problem, not to pitch.",
+  "A written view of the approach, scope and rough shape of the work.",
+];
+
 export default function Home() {
-  const bands = expertise.filter((e) => e.home);
   return (
     <>
-      <JsonLd data={webPageSchema({ path: "/", name: site.title, description: site.description })} />
+      <JsonLd
+        data={webPageSchema({
+          path: "/",
+          name: site.title,
+          description: site.description,
+        })}
+      />
 
       {/* Hero */}
       <section data-ground="light" className="relative overflow-hidden">
-        <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-        <div className="pointer-events-none absolute -left-40 top-10 h-[30rem] w-[30rem] rounded-full bg-brand-500/15 blur-[120px]" aria-hidden />
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-sky-400/10 blur-[120px]" aria-hidden />
+        <div
+          className="grid-bg pointer-events-none absolute inset-0"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -left-40 top-10 h-[30rem] w-[30rem] rounded-full bg-brand-500/15 blur-[120px]"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -right-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-brand-500/10 blur-[120px]"
+          aria-hidden
+        />
         <Container className="relative">
-          <div className="grid items-center gap-12 pb-16 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-20">
+          <div className="grid items-center gap-12 pb-12 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-16 lg:pt-20">
             <div>
-              <Eyebrow dot>Technology &amp; AI Engineering Partner</Eyebrow>
+              <Eyebrow dot>AI-native engineering partner</Eyebrow>
               <h1 className="mt-7 text-display-xl text-[var(--ground-ink)]">
                 Build Smarter.
                 <br />
                 <span className="text-gradient">Scale Faster.</span>
               </h1>
               <p className="measure mt-7 text-lede text-[var(--ground-ink-muted)]">
-                AI and software engineering solutions built around your business. We help organizations solve complex problems, modernize technology and build intelligent products that create measurable value.
+                We design, build and run AI-powered software for businesses
+                worldwide — from first idea to production.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Button href="/contact">LET&apos;S TALK</Button>
-                <Button href="/expertise" variant="secondary">
-                  Explore our expertise
+                <Button href="#start">START A PROJECT</Button>
+                <Button href="/work" variant="secondary">
+                  See our work
                 </Button>
               </div>
-              <p className="mt-6 text-[0.875rem] text-[var(--ground-ink-faint)]">Tell us what you’re building, improving or trying to solve.</p>
             </div>
             <HeroVisual />
           </div>
+          <div className="border-t border-[var(--ground-line)] py-8">
+            <ClientStrip />
+          </div>
         </Container>
       </section>
 
-      {/* Pillars */}
-      <section data-ground="sunken" aria-label="Core technical capabilities" className="relative border-y border-[var(--ground-line)]">
-        <Container>
-          <ul className="grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((p, i) => {
-              const I = [Brain, CodeXml, Database, Users][i % 4];
-              return (
-                <li key={p.title} className="card card-hover reveal flex items-start gap-4 p-5">
-                  <span className="icon-tile size-11 shrink-0 rounded-xl">
-                    <I className="size-5" aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block text-subheading text-[var(--ground-ink)]">{p.title}</span>
-                    <span className="mt-1 block text-[0.875rem] leading-relaxed text-[var(--ground-ink-muted)]">{p.text}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </section>
+      {/* 02 — Five strategic capability pillars */}
+      <CapabilityPillars ground="sunken" />
 
-      {/* Introduction */}
-      <Section ground="light" aria-labelledby="introduction-heading">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-          <SectionIntro eyebrow="Introduction" id="introduction-heading" title="Your Technology Partner for What’s Next" />
-          <div>
-            <p className="measure text-lede text-[var(--ground-ink)]">
-              Hegtavic is an AI and software engineering company helping businesses build, modernize and scale digital products and intelligent systems.
-            </p>
-            <div className="mt-12">
-              <TermList
-                cols="sm:grid-cols-3"
-                items={[
-                  { title: "Build", text: "New products and platforms, engineered to hold up once they are in real use." },
-                  { title: "Modernize", text: "Existing systems made scalable, reliable and maintainable without a rewrite." },
-                  { title: "Scale", text: "Engineering capacity that grows with the work, as an extension of your team." },
-                ]}
-              />
-            </div>
-          </div>
-        </div>
-      </Section>
+      {/* 03 — Selected work + client proof */}
+      <CaseStudyCards ground="light" />
+      <ProofSection ground="sunken" />
 
-      {/* Capabilities */}
-      <Section ground="sunken" aria-labelledby="capabilities-heading">
+      {/* 04 — Engagement models */}
+      <Section ground="light" aria-labelledby="ways-heading">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro
-            eyebrow="Capabilities"
-            id="capabilities-heading"
-            title="Our Technology Expertise"
-            lede="Deep technical capabilities to help you build, modernize and scale."
+            className="max-w-3xl"
+            eyebrow="Engagement models"
+            id="ways-heading"
+            title={
+              <>
+                Flexible Partnerships.{" "}
+                <span className="text-gradient">Built Around You.</span>
+              </>
+            }
+            lede="Choose how we work together — and change it as your needs evolve."
           />
-          <Button href="/expertise" variant="secondary" size="md" className="self-start lg:self-auto">
-            Explore Our Expertise
+          <Button
+            href="/partners"
+            variant="secondary"
+            size="md"
+            className="self-start lg:self-auto"
+          >
+            Engagement &amp; contract models
           </Button>
         </div>
-        <div className="mt-14">
-          <ExpertiseGrid items={coreExpertise} />
-        </div>
-      </Section>
-
-      {/* Capability bands */}
-      {bands.map((e) => (
-        <Section key={e.slug} ground={e.home!.ground} tight aria-labelledby={`capability-${e.slug}`}>
-          <div className={`grid gap-12 lg:grid-cols-2 lg:gap-20 ${e.home!.reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
-            <div>
-              <Eyebrow>{e.home!.eyebrow}</Eyebrow>
-              <h2 id={`capability-${e.slug}`} className="mt-6 text-heading text-[var(--ground-ink)]">
-                {e.home!.heading}
-              </h2>
-              <p className="measure mt-5 text-lede text-[var(--ground-ink-muted)]">{e.card}</p>
-              <StackTags items={e.home!.stack} className="mt-8" />
-              <Link
-                className="mt-9 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline"
-                href={`/expertise/${e.slug}`}
-              >
-                {e.name}
-                <ArrowRight />
-              </Link>
-            </div>
-            <div>
-              {e.home!.diagram === "genai" ? (
-                <div className="card reveal p-6 shadow-[0_30px_80px_-30px_rgba(108,189,77,.35)] sm:p-8">
-                  <FlowDiagram
-                    id="genai-diagram"
-                    title="A delivery pipeline: data sources feed a model and retrieval layer, which serve an application, with evaluation feeding back into the model."
-                    inputsLabel="Sources"
-                    inputs={["documents", "systems", "events"]}
-                    core="pipeline"
-                    coreSub="index · embed"
-                    output="retrieval"
-                    outputSub="grounded"
-                    bottomLabel="Application"
-                    result="interface"
-                    resultSub="cited · reviewable · reversible"
-                    badge="human review"
-                    loop="evaluation"
-                  />
-                </div>
-              ) : (
-                <TermList items={e.items} compact />
-              )}
-            </div>
-          </div>
-        </Section>
-      ))}
-
-      {/* Selected work */}
-      <Section ground="light" aria-labelledby="work-heading">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionIntro
-            eyebrow="Proof"
-            id="work-heading"
-            title="Selected Work"
-            lede="A selection of technology solutions we have designed and developed for our clients."
-          />
-          <Button href="/work" variant="secondary" size="md" className="self-start lg:self-auto">
-            View all work
-          </Button>
-        </div>
-        <ProjectsGrid />
-      </Section>
-
-      <WhySection />
-      <ProcessSection />
-
-      {/* Partnership */}
-      <Section ground="light" aria-labelledby="partnership-heading">
-        <SectionIntro
-          className="max-w-3xl"
-          eyebrow="Partnership"
-          id="partnership-heading"
-          title="Partner With Hegtavic"
-          lede="Whether you need specialized AI expertise, additional engineering capacity or a long-term technology partner, we offer flexible ways to work together."
-        />
         <PartnershipCards />
-        <div className="mt-12">
-          <Button href="/partnership">LET’S DISCUSS A PARTNERSHIP</Button>
-        </div>
       </Section>
 
-      <PhilosophySection />
-      <FinalCta />
+      <AwardsSection ground="dark" />
+
+      {/* 05–06 — Who we are, acronym and corporate philosophy */}
+      <WhoWeAre ground="sunken" />
+
+      {/* 07 — Call to action */}
+      <Section
+        ground="light"
+        id="start"
+        aria-labelledby="start-heading"
+        className="scroll-mt-20"
+      >
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <SectionIntro
+              eyebrow="Start a conversation"
+              id="start-heading"
+              title={
+                <>
+                  Let’s Build{" "}
+                  <span className="text-gradient">What’s Next.</span>
+                </>
+              }
+              lede="Turn your business challenges into intelligent technology solutions. A few details is all it takes."
+            />
+            <ul className="mt-8 space-y-3">
+              {nextSteps.map((t) => (
+                <li
+                  key={t}
+                  className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]"
+                >
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-[var(--accent-ink)]">
+                    <Check className="size-3.5" aria-hidden />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-[0.9375rem] text-[var(--ground-ink-muted)]">
+              Prefer email?{" "}
+              <a
+                href={`mailto:${site.email}`}
+                className="font-semibold text-[var(--accent-ink)] underline-offset-4 hover:underline"
+              >
+                {site.email}
+              </a>
+            </p>
+          </div>
+          <div className="card p-6 sm:p-8">
+            <ContactForm compact />
+          </div>
+        </div>
+      </Section>
     </>
   );
 }

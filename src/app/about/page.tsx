@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FinalCta, PageHero, Section, SectionIntro, TermList } from "@/components/ui";
-import { PhilosophySection, WhySection } from "@/components/sections";
+import { WhoWeAre, WhySection } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
 import { industries, principles, whoWeHelp } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      <PhilosophySection ground="light" eyebrow="Our Philosophy" />
+      <WhoWeAre ground="light" />
       <FinalCta />
     </>
   );

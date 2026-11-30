@@ -36,12 +36,12 @@ export default async function ExpertiseDetail({ params }: PageProps<"/expertise/
           serviceSchema(e),
           webPageSchema({ path, name: e.seoTitle, description: e.seoDescription }),
           breadcrumbSchema([
-            { name: "Expertise", path: "/expertise" },
+            { name: "Services", path: "/expertise" },
             { name: e.name, path },
           ]),
         ]}
       />
-      <PageHero eyebrow="Expertise" eyebrowHref="/expertise" title={e.name} lede={e.intro} size="display">
+      <PageHero eyebrow="Services" eyebrowHref="/expertise" title={e.name} lede={e.intro} size="display">
         <StackTags items={e.stack} className="mt-10" />
       </PageHero>
 

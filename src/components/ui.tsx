@@ -17,11 +17,11 @@ function GroundDecor({ ground }: { ground: Ground }) {
     return (
       <>
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden />
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[26rem] w-[50rem] max-w-full -translate-x-1/2 rounded-full bg-teal-400/10 blur-[120px]" aria-hidden />
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[26rem] w-[50rem] max-w-full -translate-x-1/2 rounded-full bg-brand-500/10 blur-[120px]" aria-hidden />
       </>
     );
   if (ground === "sunken")
-    return <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/35 to-transparent" aria-hidden />;
+    return <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/35 to-transparent" aria-hidden />;
   return null;
 }
 
@@ -109,7 +109,7 @@ export function StackTags({ items, className }: { items: readonly string[]; clas
       {items.map((t) => (
         <li
           key={t}
-          className="rounded-full border border-[var(--ground-line)] bg-[var(--tint)] px-3 py-1.5 font-mono text-[0.6875rem] tracking-wide text-[var(--ground-ink-muted)] transition-colors hover:border-teal-400/40 hover:text-[var(--ground-ink)]"
+          className="rounded-full border border-[var(--ground-line)] bg-[var(--tint)] px-3 py-1.5 font-mono text-[0.6875rem] tracking-wide text-[var(--ground-ink-muted)] transition-colors hover:border-brand-500/40 hover:text-[var(--ground-ink)]"
         >
           {t}
         </li>
@@ -137,11 +137,11 @@ export function PageHero({
   return (
     <section data-ground="dark" className="relative overflow-hidden pb-[var(--spacing-section-tight)] pt-[calc(var(--spacing-section-tight)+1rem)]">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-      <div className="pointer-events-none absolute -top-48 left-1/2 h-[32rem] w-[60rem] max-w-full -translate-x-1/2 rounded-full bg-teal-400/15 blur-[130px]" aria-hidden />
+      <div className="pointer-events-none absolute -top-48 left-1/2 h-[32rem] w-[60rem] max-w-full -translate-x-1/2 rounded-full bg-brand-500/15 blur-[130px]" aria-hidden />
       <Container className="relative">
         {eyebrowHref ? (
           <nav aria-label="Breadcrumb">
-            <Link className="eyebrow eyebrow-pill transition-colors hover:border-teal-400/60" href={eyebrowHref}>
+            <Link className="eyebrow eyebrow-pill transition-colors hover:border-brand-500/60" href={eyebrowHref}>
               ← {eyebrow}
             </Link>
           </nav>
@@ -193,9 +193,9 @@ export function FinalCta({
   return (
     <section data-ground="light" aria-labelledby="final-cta-heading" className="relative py-[var(--spacing-section-tight)]">
       <Container>
-        <div data-ground="night" className="reveal relative overflow-hidden rounded-[2rem] border border-teal-400/25 bg-gradient-to-br from-teal-500/25 via-[#0b1621] to-[#030810] px-6 py-16 text-center sm:px-16 sm:py-20">
+        <div data-ground="night" className="reveal relative overflow-hidden rounded-[2rem] border border-brand-500/25 bg-gradient-to-br from-brand-600/30 via-[#1e2225] to-[#101214] px-6 py-16 text-center sm:px-16 sm:py-20">
           <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-          <div className="pointer-events-none absolute -bottom-32 left-1/2 h-72 w-[44rem] max-w-full -translate-x-1/2 rounded-full bg-teal-400/30 blur-[100px]" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-32 left-1/2 h-72 w-[44rem] max-w-full -translate-x-1/2 rounded-full bg-brand-500/30 blur-[100px]" aria-hidden />
           <div className="relative mx-auto max-w-2xl">
             <h2 id="final-cta-heading" className="text-display text-[var(--ground-ink)]">
               {title}
@@ -241,7 +241,7 @@ export function BulletList({ items }: { items: readonly ReactNode[] }) {
     <ul className="mt-5 space-y-3">
       {items.map((it, i) => (
         <li key={i} className="flex items-start gap-3 leading-relaxed text-[var(--ground-ink-muted)]">
-          <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-teal-400/15 text-[var(--accent-ink)]">
+          <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-[var(--accent-ink)]">
             <Check className="size-3.5" aria-hidden />
           </span>
           <span>{it}</span>

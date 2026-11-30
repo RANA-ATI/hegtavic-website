@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { ContactForm } from "./ContactForm";
+import { Flag } from "@/components/Flag";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { breadcrumbSchema, orgId, webPageSchema } from "@/lib/schema";
@@ -25,7 +26,7 @@ export default function ContactPage() {
         title="Let’s Talk"
         lede="Tell us what you’re building, improving or trying to solve. We’ll come back with an honest view of the right technical approach — including whether we are the right people for it."
       />
-      <Section ground="light">
+      <Section ground="light" id="book-a-call" className="scroll-mt-20">
         <div className="grid gap-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-24">
           <ContactForm />
           <aside className="lg:border-l lg:border-[var(--ground-line)] lg:pl-12">
@@ -37,7 +38,8 @@ export default function ContactPage() {
             </p>
             <ul className="mt-4 space-y-1.5">
               {site.phones.map((p) => (
-                <li key={p.tel} className="text-[0.9375rem] text-[var(--ground-ink-muted)]">
+                <li key={p.tel} className="flex items-center gap-2 text-[0.9375rem] text-[var(--ground-ink-muted)]">
+                  <Flag code={site.offices.find((o) => o.country === p.label)?.countryCode ?? ""} label={p.label} />
                   <a href={`tel:${p.tel}`} className="text-[var(--ground-ink)] underline-offset-4 hover:underline">
                     {p.display}
                   </a>{" "}

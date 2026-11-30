@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Brain, Cloud, CodeXml, Database } from "lucide-react";
-import mark from "@/assets/hegtavic-mark.png";
+import circleLogo from "@/assets/hegtavic-logo-circle.png";
 
 const rings = [
   { r: 140, dots: 10, size: 5 },
@@ -19,12 +19,12 @@ const chips = [
 export function HeroVisual() {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[560px]" aria-hidden>
-      <div className="absolute inset-[18%] rounded-full bg-teal-400/20 blur-[90px]" />
+      <div className="absolute inset-[18%] rounded-full bg-brand-500/20 blur-[90px]" />
       <svg viewBox="-300 -300 600 600" className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="hero-ring" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#2dd4bf" stopOpacity=".65" />
-            <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="0" stopColor="#6cbd4d" stopOpacity=".65" />
+            <stop offset="1" stopColor="#16181a" stopOpacity="0" />
           </linearGradient>
         </defs>
         {rings.map((ring, ri) => (
@@ -36,15 +36,15 @@ export function HeroVisual() {
             <circle r={ring.r} fill="none" stroke="url(#hero-ring)" strokeWidth="1" strokeDasharray="2 6" />
             {Array.from({ length: ring.dots }).map((_, i) => {
               const a = (i / ring.dots) * Math.PI * 2;
-              const green = (i + ri) % 3 === 0;
+              const green = (i + ri) % 2 === 0;
               return (
                 <circle
                   key={i}
                   cx={(Math.cos(a) * ring.r).toFixed(2)}
                   cy={(Math.sin(a) * ring.r).toFixed(2)}
-                  r={ring.size * (green ? 1.4 : 1)}
-                  fill={green ? "#2dd4bf" : "#ffffff"}
-                  opacity={green ? 0.95 : 0.35}
+                  r={ring.size * (green ? 1.35 : 1.2)}
+                  fill={green ? "#6cbd4d" : "#16181a"}
+                  opacity={green ? 1 : 0.85}
                 />
               );
             })}
@@ -52,14 +52,14 @@ export function HeroVisual() {
         ))}
       </svg>
 
-      <div className="absolute left-1/2 top-1/2 flex h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2rem] border border-[var(--ground-line)] bg-[var(--ground-raised)] shadow-[0_0_80px_-10px_rgba(45,212,191,.55),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur">
-        <Image src={mark} alt="" className="h-[68%] w-auto" priority sizes="180px" />
+      <div className="absolute left-1/2 top-1/2 h-[40%] w-[40%] -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_24px_60px_-20px_rgba(63,117,41,.45)]">
+        <Image src={circleLogo} alt="" className="h-full w-full" priority sizes="(min-width: 1024px) 250px, 45vw" />
       </div>
 
       {chips.map(({ icon: I, label, sub, pos, delay }) => (
         <div
           key={label}
-          className={`absolute ${pos} hidden animate-float items-center gap-3 rounded-2xl border border-[var(--ground-line)] bg-[var(--glass)] px-4 py-3 shadow-2xl shadow-black/40 backdrop-blur-md sm:flex`}
+          className={`absolute ${pos} hidden animate-float items-center gap-3 rounded-2xl border border-[var(--ground-line)] bg-[var(--glass)] px-4 py-3 shadow-[0_18px_40px_-20px_rgba(11,22,32,.3)] backdrop-blur-md sm:flex`}
           style={{ animationDelay: delay }}
         >
           <span className="flex size-9 items-center justify-center rounded-xl bg-[var(--pill-bg)] text-[var(--accent-ink)]">

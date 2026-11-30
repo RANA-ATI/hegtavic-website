@@ -22,7 +22,8 @@ const nextConfig: NextConfig = {
       ["/services/digital-marketing-seo", "/expertise/seo-digital-marketing"],
       ["/services/dedicated-teams", "/expertise/dedicated-teams"],
       ["/privacy-policy", "/privacy"],
-      ["/process", "/partnership"],
+      ["/process", "/partners"],
+      ["/partnership", "/partners"],
       ["/industries", "/about"],
     ];
     return map.map(([source, destination]) => ({ source, destination, permanent: true }));

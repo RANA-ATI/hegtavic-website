@@ -1,3 +1,4 @@
+import { awards } from "./content";
 import { absoluteUrl, site } from "./site";
 import type { Expertise } from "./expertise";
 import type { CaseStudy } from "./work";
@@ -43,6 +44,7 @@ export const organizationSchema = () => ({
         "Software engineering", "SaaS development", "Data engineering", "Cloud modernization",
         "Web development", "E-commerce development", "Mobile app development", "Search engine optimization",
       ],
+      award: awards.map((a) => a.alt),
       ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
     },
     {

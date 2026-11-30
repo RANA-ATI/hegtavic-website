@@ -41,7 +41,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <>
-      <JsonLd data={[caseStudySchema(c), breadcrumbSchema([{ name: "Work", path: "/work" }, { name: c.title, path: `/work/${c.slug}` }])]} />
+      <JsonLd data={[caseStudySchema(c), breadcrumbSchema([{ name: "Case Studies", path: "/work" }, { name: c.title, path: `/work/${c.slug}` }])]} />
 
       <Section ground="dark">
         <nav aria-label="Breadcrumb">

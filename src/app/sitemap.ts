@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...expertise.map((e) => page(`/expertise/${e.slug}`, e.tier === "core" ? 0.9 : 0.7, "monthly")),
     page("/work", 0.8, "monthly"),
     ...caseStudies.map((c) => page(`/work/${c.slug}`, 0.7, "yearly")),
-    page("/partnership", 0.7, "yearly"),
+    page("/partners", 0.7, "yearly"),
     page("/about", 0.6, "yearly"),
     page("/careers", 0.5, "weekly"),
     page("/contact", 0.6, "yearly"),

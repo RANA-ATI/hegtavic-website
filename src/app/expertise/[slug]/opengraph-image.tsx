@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const e = getExpertise(slug);
-  return renderOg({ eyebrow: "Expertise", title: e?.name ?? "Hegtavic" });
+  return renderOg({ eyebrow: "Services", title: e?.name ?? "Hegtavic" });
 }
