@@ -71,7 +71,7 @@ export default function Home() {
           aria-hidden
         />
         <Container className="relative">
-          <div className="grid items-center gap-12 pb-12 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-16 lg:pt-20">
+          <div className="grid items-center gap-8 pb-10 pt-10 sm:gap-12 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-16 lg:pt-20">
             <div>
               <Eyebrow dot>AI-native engineering partner</Eyebrow>
               <h1 className="mt-7 text-display-xl text-[var(--ground-ink)]">
@@ -83,7 +83,7 @@ export default function Home() {
                 We design, build and run AI-powered software for businesses
                 worldwide — from first idea to production.
               </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center">
                 <Button href="#start">START A PROJECT</Button>
                 <Button href="/work" variant="secondary">
                   See our work
@@ -180,7 +180,7 @@ export default function Home() {
               </a>
             </p>
           </div>
-          <div className="card p-6 sm:p-8">
+          <div className="card p-5 sm:p-8">
             <ContactForm compact />
           </div>
         </div>

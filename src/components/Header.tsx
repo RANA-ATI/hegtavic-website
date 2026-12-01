@@ -24,7 +24,7 @@ const pillPrimary =
 export function Logo({ priority, tone = "dark" }: { priority?: boolean; tone?: "dark" | "light" }) {
   return (
     <Link aria-label="Hegtavic — home" className="inline-flex shrink-0 items-center" href="/">
-      <Image src={tone === "light" ? logoLight : logoDark} alt="Hegtavic — Embrace Technology" className="h-auto w-[140px] sm:w-[158px]" sizes="158px" priority={priority} />
+      <Image src={tone === "light" ? logoLight : logoDark} alt="Hegtavic — Embrace Technology" className="h-auto w-[128px] min-[400px]:w-[140px] sm:w-[158px]" sizes="158px" priority={priority} />
     </Link>
   );
 }
@@ -68,9 +68,10 @@ export function Header() {
   const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
 
   return (
+    <>
     <header data-ground="light" className="sticky top-0 z-50 border-b border-[var(--ground-line)] bg-white/90 backdrop-blur-[14px]">
       <Container className="lg:max-w-[85.5rem]">
-        <div className="flex h-[72px] items-center justify-between gap-8">
+        <div className="flex h-[72px] items-center justify-between gap-3 sm:gap-8">
           <Logo priority />
 
           <nav aria-label="Primary" className="hidden lg:block">
@@ -166,7 +167,13 @@ export function Header() {
             </Link>
           </div>
 
-          <div className="lg:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
+            <Link
+              href="/contact#book-a-call"
+              className="hidden h-9 items-center justify-center whitespace-nowrap rounded-full bg-graphite px-3.5 text-[0.8125rem] font-medium text-white transition-colors hover:bg-[#2b2f32] min-[350px]:inline-flex"
+            >
+              Book a call
+            </Link>
             <button
               type="button"
               className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-[var(--ground-ink)]"
@@ -188,11 +195,20 @@ export function Header() {
           </div>
         </div>
       </Container>
+    </header>
 
+      {/* Rendered outside <header>: its backdrop-filter would otherwise trap this fixed panel inside the 72px bar */}
       {mobileOpen && (
-        <div id="mobile-menu" data-ground="light" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto lg:hidden">
+        <div id="mobile-menu" data-ground="light" className="fixed inset-x-0 bottom-0 top-[73px] z-40 overflow-y-auto overscroll-contain bg-white lg:hidden">
           <Container className="py-8">
             <nav aria-label="Mobile">
+              <Link
+                className="mb-6 block border-b border-[var(--ground-line)] pb-4 text-subheading text-[var(--ground-ink)]"
+                href="/"
+                aria-current={pathname === "/" ? "page" : undefined}
+              >
+                Home
+              </Link>
               <p className="eyebrow text-[var(--ground-ink-faint)]">Services</p>
               <ul className="mt-3">
                 {coreExpertise.map((e) => (
@@ -209,11 +225,6 @@ export function Header() {
                 </li>
               </ul>
               <ul className="mt-6 border-t border-[var(--ground-line)] pt-4">
-                <li>
-                  <Link className="block py-3 text-subheading text-[var(--ground-ink)]" href="/" aria-current={pathname === "/" ? "page" : undefined}>
-                    Home
-                  </Link>
-                </li>
                 {nav.map((n) => (
                   <li key={n.href}>
                     <Link className="block py-3 text-subheading text-[var(--ground-ink)]" href={n.href} aria-current={current(n.href)}>
@@ -234,6 +245,6 @@ export function Header() {
           </Container>
         </div>
       )}
-    </header>
+    </>
   );
 }

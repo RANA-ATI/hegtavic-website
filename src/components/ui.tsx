@@ -193,7 +193,7 @@ export function FinalCta({
   return (
     <section data-ground="light" aria-labelledby="final-cta-heading" className="relative py-[var(--spacing-section-tight)]">
       <Container>
-        <div data-ground="night" className="reveal relative overflow-hidden rounded-[2rem] border border-brand-500/25 bg-gradient-to-br from-brand-600/30 via-[#1e2225] to-[#101214] px-6 py-16 text-center sm:px-16 sm:py-20">
+        <div data-ground="night" className="reveal relative overflow-hidden rounded-[2rem] border border-brand-500/25 bg-gradient-to-br from-brand-600/30 via-[#1e2225] to-[#101214] px-5 py-12 text-center sm:px-16 sm:py-20">
           <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden />
           <div className="pointer-events-none absolute -bottom-32 left-1/2 h-72 w-[44rem] max-w-full -translate-x-1/2 rounded-full bg-brand-500/30 blur-[100px]" aria-hidden />
           <div className="relative mx-auto max-w-2xl">

@@ -24,7 +24,7 @@
   --radius-md: 10px;
   --radius-lg: 18px;
 
-  --text-display-xl: clamp(2.9rem, 7vw, 5.5rem);
+  --text-display-xl: clamp(2.45rem, 7vw, 5.5rem);
   --text-display-xl--line-height: 0.98;
   --text-display-xl--letter-spacing: -0.04em;
   --text-display-xl--font-weight: 600;
@@ -73,8 +73,8 @@
 
 :root {
   color-scheme: light;
-  --spacing-section: clamp(5rem, 9vw, 8.5rem);
-  --spacing-section-tight: clamp(3.5rem, 6vw, 5.5rem);
+  --spacing-section: clamp(3.75rem, 9vw, 8.5rem);
+  --spacing-section-tight: clamp(2.75rem, 6vw, 5.5rem);
   --duration-fast: 0.15s;
   --duration-base: 0.3s;
 }

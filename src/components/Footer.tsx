@@ -71,7 +71,7 @@ export function Footer() {
       />
       <Container className="relative">
         {/* Brand row */}
-        <div className="flex flex-col gap-8 border-b border-[var(--ground-line)] py-14 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-7 border-b border-[var(--ground-line)] py-10 sm:py-14 md:flex-row md:items-center md:justify-between">
           <div>
             <Logo tone="light" />
             <p className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-[var(--ground-ink-muted)]">
@@ -94,7 +94,7 @@ export function Footer() {
         </div>
 
         {/* Link columns */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-3 lg:grid-cols-[1fr_1.4fr_1fr_1.2fr_1.3fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 sm:gap-x-8 sm:gap-y-12 sm:py-14 md:grid-cols-3 lg:grid-cols-[1fr_1.4fr_1fr_1.2fr_1.3fr]">
           <LinkColumn title="Explore" links={explore} />
           <LinkColumn
             title="Services"
@@ -137,9 +137,9 @@ export function Footer() {
             </dl>
           </div>
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h2 className={headCls}>Offices and contacts</h2>
-            <ul className="mt-4 space-y-4 text-[0.875rem]">
+            <ul className="mt-4 grid gap-4 text-[0.875rem] sm:grid-cols-3 md:grid-cols-1">
               {site.offices.map((o) => {
                 const phone = phoneFor(o.country);
                 return (
@@ -167,7 +167,7 @@ export function Footer() {
         </div>
 
         {/* Certified & verified */}
-        <div className="flex flex-col gap-6 border-t border-[var(--ground-line)] py-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-5 border-t border-[var(--ground-line)] py-8 sm:gap-6 sm:py-10 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className={headCls}>Certified &amp; verified</h2>
             <p className="mt-2 text-[0.875rem] text-[var(--ground-ink-muted)]">
@@ -177,7 +177,7 @@ export function Footer() {
               average client review rating · 17 industry awards
             </p>
           </div>
-          <ul className="flex flex-wrap items-center gap-4">
+          <ul className="grid grid-cols-6 items-center gap-2 sm:flex sm:flex-wrap sm:gap-4">
             {footerBadges.map((b) => (
               <li key={b.src}>
                 <Image
@@ -185,7 +185,7 @@ export function Footer() {
                   alt={b.alt}
                   width={b.w}
                   height={240}
-                  className="h-16 w-auto opacity-90 transition-opacity hover:opacity-100"
+                  className="h-auto w-full opacity-90 transition-opacity hover:opacity-100 sm:h-16 sm:w-auto"
                 />
               </li>
             ))}
@@ -197,7 +197,7 @@ export function Footer() {
           <p>
             © <Year /> {site.legalName}. All rights reserved.
           </p>
-          <ul className="flex items-center gap-4">
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {site.offices.map((o) => (
               <li key={o.city} className="flex items-center gap-1.5">
                 <Flag

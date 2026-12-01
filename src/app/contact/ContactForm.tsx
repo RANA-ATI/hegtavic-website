@@ -8,7 +8,7 @@ import { btnBase, btnVariant } from "@/components/ui";
 
 const initial: ContactState = { status: "idle" };
 const input =
-  "mt-2 h-12 w-full rounded-xl border border-[var(--ground-line)] bg-[var(--ground-raised)] px-4 text-[0.9375rem] text-[var(--ground-ink)] transition-colors placeholder:text-[var(--ground-ink-faint)] hover:border-[var(--ground-line-strong)] focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/25 aria-[invalid=true]:border-red-500";
+  "mt-2 h-12 w-full rounded-xl border border-[var(--ground-line)] bg-[var(--ground-raised)] px-4 text-base text-[var(--ground-ink)] transition-colors placeholder:text-[var(--ground-ink-faint)] sm:text-[0.9375rem] hover:border-[var(--ground-line-strong)] focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/25 aria-[invalid=true]:border-red-500";
 const label = "text-[0.9375rem] text-[var(--ground-ink)]";
 const errCls = "mt-1.5 block text-[0.8125rem] text-red-700";
 
@@ -194,7 +194,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           name="message"
           rows={compact ? 3 : 6}
           defaultValue={v.message}
-          className="mt-2 w-full rounded-xl border border-[var(--ground-line)] bg-[var(--ground-raised)] px-4 py-3 text-[0.9375rem] leading-relaxed text-[var(--ground-ink)] transition-colors hover:border-[var(--ground-line-strong)] focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/25 aria-[invalid=true]:border-red-500"
+          className="mt-2 w-full rounded-xl border border-[var(--ground-line)] bg-[var(--ground-raised)] px-4 py-3 text-base leading-relaxed sm:text-[0.9375rem] text-[var(--ground-ink)] transition-colors hover:border-[var(--ground-line-strong)] focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/25 aria-[invalid=true]:border-red-500"
           aria-invalid={!!e.message}
           aria-describedby={e.message ? "f-message-err" : undefined}
         />

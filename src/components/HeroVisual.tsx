@@ -18,7 +18,7 @@ const chips = [
 /** Decorative orbit inspired by the dotted arc in the Hegtavic mark. */
 export function HeroVisual() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[560px]" aria-hidden>
+    <div className="relative mx-auto hidden aspect-square w-full max-w-[560px] md:block" aria-hidden>
       <div className="absolute inset-[18%] rounded-full bg-brand-500/20 blur-[90px]" />
       <svg viewBox="-300 -300 600 600" className="absolute inset-0 h-full w-full">
         <defs>

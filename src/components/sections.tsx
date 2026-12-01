@@ -93,7 +93,7 @@ export function WhySection() {
               <div
                 key={w.title}
                 className={cx(
-                  "card card-hover card-glow reveal overflow-hidden p-7",
+                  "card card-hover card-glow reveal overflow-hidden p-6 sm:p-7",
                   i === whyHegtavic.length - 1 &&
                     whyHegtavic.length % 2 === 1 &&
                     "sm:col-span-2",
@@ -151,7 +151,7 @@ export function ExpertiseGrid({ items }: { items: Expertise[] }) {
       {items.map((e) => (
         <li key={e.slug} className="reveal">
           <Link
-            className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-7"
+            className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-6 sm:p-7"
             href={`/expertise/${e.slug}`}
           >
             <span className="icon-tile">
@@ -193,7 +193,7 @@ export function PartnershipCards({
   linkStyle?: "card" | "inline";
 }) {
   return (
-    <ul className="mt-14 grid gap-5 lg:grid-cols-3">
+    <ul className="mt-10 grid gap-5 sm:mt-14 md:grid-cols-2 lg:grid-cols-3 md:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
       {partnershipModels.map((m, i) => {
         const I = partnershipIcons[i % partnershipIcons.length];
         const body = (
@@ -213,7 +213,7 @@ export function PartnershipCards({
         return linkStyle === "card" ? (
           <li key={m.title} className="reveal">
             <Link
-              className="card card-hover card-glow flex h-full flex-col overflow-hidden p-7"
+              className="card card-hover card-glow flex h-full flex-col overflow-hidden p-6 sm:p-7"
               href={m.href}
             >
               {body}
@@ -222,7 +222,7 @@ export function PartnershipCards({
         ) : (
           <li
             key={m.title}
-            className="card card-glow reveal flex flex-col overflow-hidden p-7"
+            className="card card-glow reveal flex flex-col overflow-hidden p-6 sm:p-7"
           >
             {body}
             <Link
@@ -245,7 +245,7 @@ export function ProjectsGrid({ className = "mt-14" }: { className?: string }) {
       {projects.map((p) => (
         <li
           key={p.name}
-          className="card card-hover card-glow reveal flex flex-col overflow-hidden p-7"
+          className="card card-hover card-glow reveal flex flex-col overflow-hidden p-6 sm:p-7"
         >
           <span className="flex items-center gap-3">
             <span className="icon-tile size-10 rounded-xl">
@@ -634,7 +634,7 @@ type Testimonial = (typeof testimonials)[number];
 /** Review card: who (logo, name, sector) → the outcome → their words → who said it */
 function TestimonialCard({ t }: { t: Testimonial }) {
   return (
-    <li className="card card-hover reveal flex flex-col overflow-hidden p-7 sm:p-8">
+    <li className="card card-hover reveal flex flex-col overflow-hidden p-6 sm:p-8">
       <div className="flex items-center gap-3.5">
         <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--ground-line)] bg-white p-1.5">
           <ClientLogo
@@ -705,7 +705,7 @@ export function ProofSection({ ground = "light" }: { ground?: Ground }) {
           See our work <ArrowRightIcon className="size-4" aria-hidden />
         </Link>
       </div>
-      <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 md:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
         {testimonials.slice(0, 3).map((t) => (
           <TestimonialCard key={t.company} t={t} />
         ))}
@@ -736,12 +736,12 @@ export function CaseStudyCards({ ground = "sunken" }: { ground?: Ground }) {
           All case studies <ArrowRightIcon className="size-4" aria-hidden />
         </Link>
       </div>
-      <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+      <ul className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-3 md:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
         {caseStudies.slice(0, 3).map((c) => (
           <li key={c.slug} className="reveal">
             <Link
               href={`/work/${c.slug}`}
-              className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-7"
+              className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-6 sm:p-7"
             >
               <span className="eyebrow text-[var(--accent-ink)]">
                 {c.industry}
@@ -784,21 +784,21 @@ export function AwardsSection({ ground = "dark" }: { ground?: Ground }) {
         }
         lede="Independent industry awards for AI, computer vision, speech recognition, web development, design and SEO."
       />
-      <dl className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <dl className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
         {facts.map((f) => (
-          <div key={f.label} className="card reveal p-6 text-center">
+          <div key={f.label} className="card reveal px-3 py-5 text-center sm:p-6">
             <dt className="sr-only">{f.label}</dt>
-            <dd className="text-gradient text-[2.5rem] font-semibold leading-none tracking-tight">
+            <dd className="text-gradient text-[2rem] font-semibold leading-none tracking-tight sm:text-[2.5rem]">
               {f.value}
             </dd>
-            <dd className="mt-2 text-[0.875rem] text-[var(--ground-ink-muted)]">
+            <dd className="mt-2 text-[0.8125rem] leading-snug text-[var(--ground-ink-muted)] sm:text-[0.875rem]">
               {f.label}
             </dd>
           </div>
         ))}
       </dl>
       <div className="relative mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
-        <ul className="flex w-max animate-marquee items-center gap-10 py-2 hover:[animation-play-state:paused]">
+        <ul className="flex w-max animate-marquee items-center gap-6 py-2 hover:[animation-play-state:paused] sm:gap-10">
           {row.map((a, i) => (
             <li key={i} aria-hidden={i >= awards.length} className="shrink-0">
               <Image
@@ -806,7 +806,7 @@ export function AwardsSection({ ground = "dark" }: { ground?: Ground }) {
                 alt={i >= awards.length ? "" : a.alt}
                 width={a.w}
                 height={240}
-                className="h-28 w-auto sm:h-32"
+                className="h-20 w-auto sm:h-28 lg:h-32"
               />
             </li>
           ))}
@@ -841,8 +841,16 @@ export function CapabilityPillars({ ground = "light" }: { ground?: Ground }) {
       </div>
       <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {pillars.map((p, i) => (
-          <li key={p.n} className={cx("reveal", i < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
-            <Link href={p.href} className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-7">
+          <li
+            key={p.n}
+            className={cx(
+              "reveal",
+              i < 2 ? "lg:col-span-3" : "lg:col-span-2",
+              // Tablet: an odd last card spans the full row instead of sitting alone
+              i === pillars.length - 1 && pillars.length % 2 === 1 && "md:col-span-2",
+            )}
+          >
+            <Link href={p.href} className="card card-hover card-glow group flex h-full flex-col overflow-hidden p-6 sm:p-7">
               <div className="flex items-center justify-between">
                 <span className="icon-tile">
                   <ExpertiseIcon slug={p.icon} />
@@ -870,7 +878,7 @@ export function CapabilityPillars({ ground = "light" }: { ground?: Ground }) {
 export function WhoWeAre({ ground = "dark" }: { ground?: Ground }) {
   return (
     <Section ground={ground} aria-labelledby="who-heading">
-      <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div className="reveal">
           <p className="eyebrow eyebrow-pill">Who we are</p>
           <h2 id="who-heading" className="mt-6 text-display text-[var(--ground-ink)]">
@@ -892,7 +900,7 @@ export function WhoWeAre({ ground = "dark" }: { ground?: Ground }) {
             We combine engineering excellence, artificial intelligence and human ingenuity to solve real-world business challenges.
           </p>
         </div>
-        <div className="card reveal p-8 sm:p-10">
+        <div className="card reveal p-6 sm:p-10">
           <p className="eyebrow text-[var(--accent-ink)]">Our corporate philosophy</p>
           <p className="mt-5 text-heading text-[var(--ground-ink)]">
             Touching Hearts by <span className="text-gradient">Embracing Technology</span>
